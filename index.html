@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Handloop · ICF·ICHI 동반자</title>
+<style>
+  :root{
+    --bg:#f6f7fb;--card:#ffffff;--ink:#1d2530;--muted:#718096;--pri:#2563eb;--pri-ink:#fff;--warn:#f59e0b;--ok:#10b981;--bad:#ef4444;--soft:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Apple SD Gothic Neo,Noto Sans KR,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid var(--soft);position:sticky;top:0;z-index:50}
+  .brand{display:flex;gap:12px;align-items:center}
+  .brand h1{font-size:18px;margin:0}
+  .tag{display:inline-block;padding:2px 8px;border:1px dashed #b3cdfd;border-radius:99px;color:#3563ff;background:#eef3ff;font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 330px;gap:16px;padding:14px;}
+  .left,.right{display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--card);border:1px solid var(--soft);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.02);}
+  .card h3{margin:0;padding:12px 14px;border-bottom:1px solid var(--soft);font-size:15px}
+  .card .content{padding:14px}
+  .grid8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{border:1px solid var(--soft);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;min-height:58px}
+  .tile:hover{border-color:#cbd5e1;background:#f9fafb}
+  .tile .icon{font-size:24px}
+  .tile .title{font-weight:600}
+  .bigbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+  .btn{border:1px solid var(--soft);background:#fff;border-radius:10px;padding:10px;font-weight:600;cursor:pointer;text-align:center}
+  .btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+  .btn.warn{background:#fffbea;border-color:#fcd34d}
+  .btn.ghost{background:#fff}
+  .notice{background:#fff3c4}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  .toolbar .btn{padding:8px 10px}
+  .footerbar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+  .footerbar .btn{padding:10px 6px;font-size:12px}
+  .ads{border:2px dashed #c7d2fe;border-radius:12px;padding:12px;text-align:center;color:#4f46e5;background:#eef2ff}
+  .flex{display:flex;gap:10px;align-items:center}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+  .field label{font-size:12px;color:var(--muted)}
+  input[type="text"],input[type="number"],input[type="date"],textarea,select{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:10px;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;border:1px solid #e5e7eb;margin:2px 6px 2px 0;font-size:12px}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .kpi .box{border:1px solid var(--soft);border-radius:12px;padding:10px;background:#fff}
+  .table{width:100%;border-collapse:collapse}
+  .table th,.table td{border-bottom:1px solid var(--soft);padding:8px 6px;text-align:left;font-size:13px}
+  .table th{color:#475569}
+  .hl-high{background:#fff1f2}
+  .small{font-size:12px;color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .right .card{position:sticky;top:70px}
+  .ghostlink{background:none;border:none;color:var(--pri);cursor:pointer;padding:0}
+  @media (max-width: 900px){ .row{grid-template-columns:1fr} .right .card{position:static} }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="tag">Smart Life & Functioning Management Service</div>
+      <h1>Handloop · ICF·ICHI 동반자</h1>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" id="btnProject">📁 프로젝트</button>
+      <button class="btn ghost" id="btnExport">⤴️ 내보내기</button>
+      <button class="btn ghost" id="btnImport">⤵️ 불러오기</button>
+      <button class="btn pri" id="btnNew">＋ 새 기록</button>
+      <button class="btn" id="btnHelp">❓ 도움말</button>
+    </div>
+  </header>
+
+  <div class="row">
+    <main class="left">
+      <section class="card">
+        <h3>📺 Video Ads — Major Sponsors</h3>
+        <div class="content">
+          <div class="ads">스폰서 영상 영역 (더미)</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📋 Product / Service</h3>
+        <div class="content">
+          <div class="grid8" id="menuGrid">
+            <div class="tile" data-tag="Smart Cordi Service"><div class="icon">💻</div><div><div class="title">Smart Cordi Service</div><div class="small">원격 코디·보조</div></div></div>
+            <div class="tile" data-tag="Healthy Life"><div class="icon">🧑‍⚕️</div><div><div class="title">Healthy Life</div><div class="small">건강 생활 가이드</div></div></div>
+            <div class="tile" data-tag="SLFMS"><div class="icon">📑</div><div><div class="title">SLFMS</div><div class="small">스마트 라이프·기능 관리</div></div></div>
+            <div class="tile" data-tag="Financial Support"><div class="icon">💵</div><div><div class="title">Financial Support</div><div class="small">지원금/급여 정보</div></div></div>
+            <div class="tile" data-tag="Mobile Check-up"><div class="icon">🚌</div><div><div class="title">Mobile Check‑up</div><div class="small">찾아가는 점검</div></div></div>
+            <div class="tile" data-tag="Food Info"><div class="icon">🌽</div><div><div class="title">Food Info</div><div class="small">영양/식단</div></div></div>
+            <div class="tile" data-tag="Services by Region"><div class="icon">🗺️</div><div><div class="title">Services by Region/Provider/Category</div><div class="small">지역/제공자/유형</div></div></div>
+            <div class="tile" data-tag="Search"><div class="icon">🧑‍💻</div><div><div class="title">Search</div><div class="small">기록 검색</div></div></div>
+          </div>
+
+          <div class="bigbtns">
+            <button class="btn" id="btnOutcomes">Inquiry for Outcomes</button>
+            <button class="btn" id="btnProgress">Inquiry for Progress</button>
+            <button class="btn notice" id="btnNotice">Notice board</button>
+            <button class="btn" id="btnSupport">Inquiry for Support</button>
+          </div>
+
+          <div class="footerbar">
+            <button class="btn ghost" id="navHome">🏠 HOME</button>
+            <button class="btn ghost" id="navAdmin">🗂️ Admin</button>
+            <button class="btn ghost" id="navNotice">🔔 Notice</button>
+            <button class="btn ghost" id="navLogout">🔒 Log‑out</button>
+            <button class="btn ghost" id="navRefresh">🔄 Refresh</button>
+            <button class="btn ghost" id="navTop">⏫ TOP</button>
+            <button class="btn ghost" id="navSponsors">🎬 Sub Sponsors</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="recordsCard">
+        <h3>🧾 기록(Handloop) — 검색/편집</h3>
+        <div class="content">
+          <div class="split">
+            <div class="field"><label>검색</label><input id="q" type="text" placeholder="텍스트, 태그(E:/S:/G:), ICF/ICHI 코드, IFRS, 금액…"/></div>
+            <div class="field"><label>필터</label>
+              <select id="flt">
+                <option value="all">전체</option>
+                <option value="hi">Qualifier ≥ 3 (고중요)</option>
+                <option value="month">이번 달</option>
+                <option value="quarter">이번 분기</option>
+                <option value="year">올해</option>
+              </select>
+            </div>
+          </div>
+          <table class="table" id="tbl"></table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📈 ESG 요약 & IFRS 내부용 템플릿</h3>
+        <div class="content">
+          <div class="kpi" id="kpis"></div>
+          <details style="margin-top:10px"><summary><b>IFRS 요약표(집계)</b></summary>
+            <div id="ifrsAgg"></div>
+          </details>
+          <details style="margin-top:10px"><summary><b>주석(참고용 목차)</b></summary>
+            <ol id="notesList" style="padding-left:18px"></ol>
+          </details>
+          <p class="small">법적 고지: ESG 성과 및 IFRS 재무제표·주석 산출물은 <b>내부 참고용 템플릿</b>입니다. 실제 공시·감사·규제 준수에는 최신 기준 확인과 전문가 검토가 필요합니다.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="right">
+      <section class="card">
+        <h3>🤝 ICF·ICHI 도우미 (MyGPT 연동)</h3>
+        <div class="content">
+          <div class="field"><label>MyGPT/웹훅 URL (CORS 허용 필요)</label><input id="gptUrl" type="text" placeholder="https://your-mygpt-endpoint.example/run"/></div>
+          <div class="field"><label>질문</label><textarea id="ask" placeholder="예) 65세 낙상 위험 평가에 맞는 ICF/ICHI 코드와 권장 중재?"></textarea></div>
+          <div class="field"><button class="btn pri" id="btnAsk">질문 보내기</button> <button class="btn" id="btnToRecord">↳ 답변을 기록에 추가</button></div>
+          <div class="field"><label>응답</label><textarea id="answer" placeholder="여기에 응답이 표시됩니다" readonly></textarea></div>
+          <div class="small">* 외부 통신은 사용자가 입력한 URL로만 시도하며, 브라우저 LocalStorage에만 저장합니다.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🗓️ 보고 주기 & 리마인더</h3>
+        <div class="content">
+          <div class="split">
+            <div class="field"><label>기준일</label><input id="baseDate" type="date"></div>
+            <div class="field"><label>주기</label>
+              <select id="cadence">
+                <option value="monthly">월간</option>
+                <option value="quarterly">분기</option>
+                <option value="yearly">연간</option>
+              </select>
+            </div>
+          </div>
+          <div id="nextDue" class="pill">다음 보고 목표일: 계산 중…</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>➕ 빠른 입력</h3>
+        <div class="content">
+          <div class="field"><label>텍스트</label><textarea id="tx"></textarea></div>
+          <div class="split">
+            <div class="field"><label>ICF 코드(쉼표)</label><input id="icf" type="text" placeholder="예: d450, b280"/></div>
+            <div class="field"><label>ICHI 코드(쉼표)</label><input id="ichi" type="text" placeholder="예: DCA.LH.ZZ"/></div>
+          </div>
+          <div class="split">
+            <div class="field"><label>Qualifier (0–4)</label><input id="qual" type="number" min="0" max="4" value="0"/></div>
+            <div class="field"><label>금액(선택)</label><input id="amt" type="number" step="0.01"/></div>
+          </div>
+          <div class="split">
+            <div class="field"><label>ESG 태그</label><input id="esg" type="text" placeholder="E:energy, S:safety, G:ethics"/></div>
+            <div class="field"><label>IFRS 태그</label><input id="ifrs" type="text" placeholder="revenue, expense/opex, asset, liability, cash:ops|inv|fin"/></div>
+          </div>
+          <div class="split">
+            <div class="field"><label>날짜</label><input id="date" type="date"/></div>
+            <div class="field"><label>태그(자유)</label><input id="tags" type="text" placeholder="#region,#provider 등"/></div>
+          </div>
+          <div class="field"><button class="btn pri" id="btnAdd">기록 저장</button></div>
+          <div class="small">스키마: { text, icf[], ichi[], qualifier, esg[], ifrs[], amount?, date, tags[] }</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- 모달: 프로젝트, 도움말 -->
+  <dialog id="dlgProject" style="max-width:720px;width:90%">
+    <form method="dialog">
+      <h3>프로젝트 관리</h3>
+      <div class="field"><label>현재 프로젝트 이름</label><input id="projName" type="text"/></div>
+      <div class="field"><label>프로젝트 목록</label><select id="projList"></select></div>
+      <div class="flex" style="justify-content:space-between">
+        <div class="flex">
+          <button class="btn pri" id="projSave">저장/전환</button>
+          <button class="btn" id="projDelete" style="margin-left:8px">삭제</button>
+        </div>
+        <button class="btn" value="cancel">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgHelp" style="max-width:780px;width:90%">
+    <form method="dialog">
+      <h3>사용법 요약</h3>
+      <ol>
+        <li>오른쪽 <b>빠른 입력</b>으로 기록을 추가합니다. ICF/ICHI와 <b>Qualifier</b>를 꼭 채우세요. Qualifier ≥3는 <b>고중요</b>로 보고서에 강조됩니다.</li>
+        <li><b>MyGPT URL</b>을 설정해 질문을 보내고, 응답을 <b>기록에 추가</b>할 수 있습니다.</li>
+        <li><b>검색/필터</b>로 기록을 조회하고, 표에서 행을 클릭해 수정/삭제합니다.</li>
+        <li><b>ESG 요약 & IFRS</b> 카드에서 태그별 건수와 금액 집계를 확인합니다.</li>
+        <li><b>프로젝트</b>별로 LocalStorage에 저장합니다. 내보내기/불러오기로 JSON 백업이 가능합니다.</li>
+      </ol>
+      <p class="small">프라이버시: 개인 식별/민감정보는 최소 입력을 권장합니다. 자동 백그라운드 작업은 수행하지 않습니다.</p>
+      <div class="flex" style="justify-content:flex-end"><button class="btn" value="cancel">닫기</button></div>
+    </form>
+  </dialog>
+
+  <input id="fileImport" type="file" accept="application/json" hidden />
+
+<script>
+// ====== 상태 ======
+const S = {
+  proj: 'default',
+  data: { records: [], settings: { baseDate: null, cadence: 'monthly', gptUrl: '' } }
+};
+
+// ====== 유틸 ======
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const fmtWon = n => (n==null||n==='') ? '' : new Intl.NumberFormat('ko-KR',{style:'currency',currency:'KRW',maximumFractionDigits:0}).format(Number(n));
+const toArr = v => (v||'').split(',').map(s=>s.trim()).filter(Boolean);
+const todayStr = () => new Date().toISOString().slice(0,10);
+const save = () => localStorage.setItem('handloop:'+S.proj, JSON.stringify(S.data));
+const load = (name) => { const raw = localStorage.getItem('handloop:'+name); return raw? JSON.parse(raw): {records:[], settings:{baseDate:null,cadence:'monthly', gptUrl:''}} }
+const listProjects = () => Object.keys(localStorage).filter(k=>k.startsWith('handloop:')).map(k=>k.replace('handloop:',''));
+
+// ====== 초기화 ======
+function init(){
+  S.data = load(S.proj);
+  if(!S.data.settings.baseDate) S.data.settings.baseDate = todayStr();
+  $('#baseDate').value = S.data.settings.baseDate;
+  $('#cadence').value = S.data.settings.cadence || 'monthly';
+  $('#gptUrl').value = S.data.settings.gptUrl || '';
+  $('#date').value = todayStr();
+  renderTable();
+  renderESG();
+  renderIFRS();
+  renderNotes();
+  computeNextDue();
+  fillProjectDialog();
+}
+
+// ====== 기록 추가 ======
+$('#btnAdd').addEventListener('click', ()=>{
+  const rec = {
+    id: crypto.randomUUID(),
+    text: $('#tx').value.trim(),
+    icf: toArr($('#icf').value),
+    ichi: toArr($('#ichi').value),
+    qualifier: Math.max(0, Math.min(4, Number($('#qual').value||0))),
+    esg: toArr($('#esg').value),
+    ifrs: toArr($('#ifrs').value),
+    amount: $('#amt').value? Number($('#amt').value): null,
+    date: $('#date').value || todayStr(),
+    tags: toArr($('#tags').value)
+  };
+  S.data.records.unshift(rec);
+  save();
+  clearQuick();
+  renderTable();
+  renderESG();
+  renderIFRS();
+});
+
+function clearQuick(){
+  ['tx','icf','ichi','qual','esg','ifrs','amt','tags'].forEach(id=>{ const el = $('#'+id); if(id==='qual') el.value=0; else el.value=''; });
+  $('#date').value = todayStr();
+}
+
+// ====== 표 렌더 ======
+function renderTable(){
+  const q = ($('#q').value||'').toLowerCase();
+  const flt = $('#flt').value;
+  const rows = S.data.records.filter(r=>{
+    const inText = (r.text||'').toLowerCase().includes(q);
+    const inTags = [...(r.icf||[]),...(r.ichi||[]),...(r.esg||[]),...(r.ifrs||[]),...(r.tags||[])].join(',').toLowerCase().includes(q);
+    const inAmt = (r.amount+'').includes(q);
+    let ok = (!q || inText || inTags || inAmt);
+    if(!ok) return false;
+    if(flt==='hi') return r.qualifier>=3;
+    if(flt==='month') return new Date(r.date).getMonth()===new Date().getMonth() && new Date(r.date).getFullYear()===new Date().getFullYear();
+    if(flt==='quarter'){
+      const d=new Date(r.date), now=new Date();
+      const q1=Math.floor(d.getMonth()/3), q2=Math.floor(now.getMonth()/3);
+      return d.getFullYear()===now.getFullYear() && q1===q2;
+    }
+    if(flt==='year') return new Date(r.date).getFullYear()===new Date().getFullYear();
+    return true;
+  });
+  const head = `<tr><th>날짜</th><th>텍스트</th><th>ICF</th><th>ICHI</th><th>Q</th><th>ESG</th><th>IFRS</th><th>금액</th><th></th></tr>`;
+  const body = rows.map(r=>{
+    const hi = r.qualifier>=3? ' class="hl-high"':'';
+    return `<tr data-id="${r.id}"${hi}><td>${r.date||''}</td><td>${escapeHtml(r.text||'')}</td><td>${(r.icf||[]).join(', ')}</td><td>${(r.ichi||[]).join(', ')}</td><td>${r.qualifier??''}</td><td>${(r.esg||[]).join(', ')}</td><td>${(r.ifrs||[]).join(', ')}</td><td>${r.amount!=null? fmtWon(r.amount):''}</td><td><button class="ghostlink" onclick="editRec('${r.id}')">편집</button> · <button class="ghostlink" onclick="delRec('${r.id}')">삭제</button></td></tr>`;
+  }).join('');
+  $('#tbl').innerHTML = head + body;
+}
+
+function editRec(id){
+  const r = S.data.records.find(x=>x.id===id); if(!r) return;
+  $('#tx').value = r.text||''; $('#icf').value=(r.icf||[]).join(', '); $('#ichi').value=(r.ichi||[]).join(', ');
+  $('#qual').value=r.qualifier??0; $('#esg').value=(r.esg||[]).join(', '); $('#ifrs').value=(r.ifrs||[]).join(', ');
+  $('#amt').value=r.amount??''; $('#date').value=r.date||todayStr(); $('#tags').value=(r.tags||[]).join(', ');
+  // 삭제 후 수정 저장 시 새로 추가되는 형태로 관리
+  S.data.records = S.data.records.filter(x=>x.id!==id); save(); renderTable();
+}
+function delRec(id){
+  if(!confirm('이 기록을 삭제할까요?')) return;
+  S.data.records = S.data.records.filter(x=>x.id!==id); save(); renderTable(); renderESG(); renderIFRS();
+}
+
+$('#q').addEventListener('input', renderTable);
+$('#flt').addEventListener('change', renderTable);
+
+// ====== ESG 집계 ======
+function renderESG(){
+  const counts = {E:0,S:0,G:0, high:0, total:S.data.records.length};
+  for(const r of S.data.records){
+    if((r.esg||[]).some(t=>t.startsWith('E:'))) counts.E++;
+    if((r.esg||[]).some(t=>t.startsWith('S:'))) counts.S++;
+    if((r.esg||[]).some(t=>t.startsWith('G:'))) counts.G++;
+    if((r.qualifier||0)>=3) counts.high++;
+  }
+  $('#kpis').innerHTML = `
+    <div class="box"><div class="small">총 기록</div><div style="font-size:22px;font-weight:700">${counts.total}</div></div>
+    <div class="box"><div class="small">ESG‑E</div><div style="font-size:22px;font-weight:700">${counts.E}</div></div>
+    <div class="box"><div class="small">ESG‑S</div><div style="font-size:22px;font-weight:700">${counts.S}</div></div>
+    <div class="box"><div class="small">ESG‑G</div><div style="font-size:22px;font-weight:700">${counts.G}</div></div>
+    <div class="box"><div class="small">고중요(Q≥3)</div><div style="font-size:22px;font-weight:700">${counts.high}</div></div>
+  `;
+}
+
+// ====== IFRS 집계 ======
+function renderIFRS(){
+  const agg = { revenue:0, expense:0, opex:0, asset:0, liability:0, cash_ops:0, cash_inv:0, cash_fin:0 };
+  for(const r of S.data.records){
+    const amt = Number(r.amount||0);
+    const tags = (r.ifrs||[]).map(s=>s.toLowerCase());
+    if(tags.includes('revenue')) agg.revenue += amt;
+    if(tags.includes('expense')||tags.includes('opex')) agg.expense += amt, agg.opex += amt;
+    if(tags.includes('asset')) agg.asset += amt;
+    if(tags.includes('liability')) agg.liability += amt;
+    if(tags.includes('cash:ops')) agg.cash_ops += amt;
+    if(tags.includes('cash:inv')) agg.cash_inv += amt;
+    if(tags.includes('cash:fin')) agg.cash_fin += amt;
+  }
+  $('#ifrsAgg').innerHTML = `
+    <table class="table">
+      <tr><th>항목</th><th>금액</th></tr>
+      <tr><td>수익 (Revenue)</td><td>${fmtWon(agg.revenue)}</td></tr>
+      <tr><td>비용 (Expense/Opex)</td><td>${fmtWon(agg.expense)}</td></tr>
+      <tr><td>자산 (Asset)</td><td>${fmtWon(agg.asset)}</td></tr>
+      <tr><td>부채 (Liability)</td><td>${fmtWon(agg.liability)}</td></tr>
+      <tr><td>현금흐름-영업</td><td>${fmtWon(agg.cash_ops)}</td></tr>
+      <tr><td>현금흐름-투자</td><td>${fmtWon(agg.cash_inv)}</td></tr>
+      <tr><td>현금흐름-재무</td><td>${fmtWon(agg.cash_fin)}</td></tr>
+    </table>`;
+}
+
+function renderNotes(){
+  const list = $('#notesList');
+  const items = [
+    '1. 일반사항 및 보고기준 (내부 템플릿)',
+    '2. 중요한 회계정책 요약 (참고용)',
+    '3. 수익 인식 내역 (revenue 태그 집계 근거)',
+    '4. 비용 및 운영비 (expense/opex 태그)',
+    '5. 자산/부채 변동 (asset/liability 태그)',
+    '6. 현금흐름표(영업/투자/재무) (cash:ops|inv|fin)',
+    '7. ESG 성과 개요(E/S/G 태그 건수 및 사례)',
+    '8. ICF·ICHI 고중요(Q≥3) 중재 계획 및 KPI'
+  ];
+  list.innerHTML = items.map(s=>`<li>${s}</li>`).join('');
+}
+
+// ====== 리마인더 ======
+function computeNextDue(){
+  const base = new Date($('#baseDate').value||todayStr());
+  const cad = $('#cadence').value;
+  const now = new Date();
+  let due = new Date(base);
+  while(due <= now){
+    if(cad==='monthly') due.setMonth(due.getMonth()+1);
+    else if(cad==='quarterly') due.setMonth(due.getMonth()+3);
+    else due.setFullYear(due.getFullYear()+1);
+  }
+  $('#nextDue').textContent = '다음 보고 목표일: ' + due.toISOString().slice(0,10);
+  S.data.settings.baseDate = $('#baseDate').value; S.data.settings.cadence = cad; save();
+}
+$('#baseDate').addEventListener('change', computeNextDue);
+$('#cadence').addEventListener('change', computeNextDue);
+
+// ====== 메뉴 샘플 작업 ======
+$('#menuGrid').addEventListener('click', (e)=>{
+  const tile = e.target.closest('.tile'); if(!tile) return;
+  const tag = tile.dataset.tag;
+  $('#tx').value = `[${tag}] 관찰/요청을 기록하세요.`;
+});
+
+// ====== MyGPT 연동 ======
+$('#gptUrl').addEventListener('change', ()=>{ S.data.settings.gptUrl = $('#gptUrl').value.trim(); save(); });
+$('#btnAsk').addEventListener('click', async ()=>{
+  const url = $('#gptUrl').value.trim();
+  if(!url){ alert('MyGPT/웹훅 URL을 입력하세요.'); return; }
+  const q = $('#ask').value.trim();
+  if(!q){ alert('질문을 입력하세요.'); return; }
+  $('#answer').value = '요청 중…';
+  try{
+    const res = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q, source:'handloop-icf-ichi'})});
+    const data = await res.json().catch(()=>({text: '서버가 JSON을 반환하지 않았습니다.'}));
+    const text = data.answer||data.text||JSON.stringify(data);
+    $('#answer').value = text;
+  }catch(err){
+    $('#answer').value = '요청 실패: '+ err.message + '\n(CORS 허용/엔드포인트 점검)';
+  }
+});
+
+$('#btnToRecord').addEventListener('click', ()=>{
+  const ans = $('#answer').value.trim(); if(!ans) { alert('응답이 없습니다.'); return; }
+  const icf = Array.from(ans.matchAll(/\b([bdse]\d{3}[a-zA-Z0-9]*)\b/gi)).map(m=>m[1]).slice(0,8);
+  const ichi = Array.from(ans.matchAll(/\b[A-Z]{3}\.[A-Z]{2}\.[A-Z]{2}\b/g)).map(m=>m[0]).slice(0,8);
+  const q = (ans.match(/\bQ(?:ualifier)?\s*[:=]\s*([0-4])\b/i)||[])[1] || 0;
+  const esg = Array.from(ans.matchAll(/\b([ESG]:[^,;\n]+)\b/g)).map(m=>m[1]).slice(0,6);
+  const ifrs = Array.from(ans.matchAll(/\b(revenue|expense|opex|asset|liability|cash:(?:ops|inv|fin))\b/gi)).map(m=>m[1]);
+  $('#tx').value = (ans.length>400? ans.slice(0,400)+'…': ans);
+  $('#icf').value = icf.join(', ');
+  $('#ichi').value = ichi.join(', ');
+  $('#qual').value = q;
+  $('#esg').value = esg.join(', ');
+  $('#ifrs').value = ifrs.join(', ');
+});
+
+// ====== 프로젝트 관리 ======
+function fillProjectDialog(){
+  const list = $('#projList');
+  const names = listProjects();
+  list.innerHTML = names.map(n=>`<option>${n}</option>`).join('');
+  $('#projName').value = S.proj;
+}
+$('#btnProject').addEventListener('click', ()=>{ fillProjectDialog(); $('#dlgProject').showModal(); });
+$('#projSave').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const name = $('#projName').value.trim() || 'default';
+  S.proj = name; S.data = load(S.proj); init();
+});
+$('#projDelete').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const name = $('#projList').value; if(!name) return;
+  if(!confirm(`프로젝트 "${name}" 을(를) 삭제할까요?`)) return;
+  localStorage.removeItem('handloop:'+name);
+  if(S.proj===name){ S.proj='default'; S.data=load(S.proj); }
+  fillProjectDialog(); renderTable(); renderESG(); renderIFRS();
+});
+
+// ====== 내보내기/불러오기 ======
+$('#btnExport').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify({project:S.proj,data:S.data},null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`handloop_${S.proj}_${todayStr()}.json`; a.click();
+});
+$('#btnImport').addEventListener('click', ()=> $('#fileImport').click());
+$('#fileImport').addEventListener('change', (e)=>{
+  const file = e.target.files[0]; if(!file) return; const r = new FileReader();
+  r.onload = ()=>{ try{
+      const obj = JSON.parse(r.result);
+      const name = prompt('불러올 프로젝트 이름을 입력하세요', obj.project||'imported');
+      if(!name) return; localStorage.setItem('handloop:'+name, JSON.stringify(obj.data)); S.proj=name; init();
+    }catch(err){ alert('JSON 파싱 오류: '+err.message); }
+  };
+  r.readAsText(file);
+});
+
+// ====== 보조 네비 동작 ======
+$('#btnHelp').addEventListener('click', ()=>$('#dlgHelp').showModal());
+$('#navTop').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+$('#navRefresh').addEventListener('click', ()=> location.reload());
+
+// ====== 이벤트 바인딩 ======
+$('#btnOutcomes').addEventListener('click', ()=>{ $('#q').value='outcome'; renderTable(); });
+$('#btnProgress').addEventListener('click', ()=>{ $('#flt').value='hi'; renderTable(); });
+$('#btnSupport').addEventListener('click', ()=>{ $('#q').value='support'; renderTable(); });
+$('#btnNotice').addEventListener('click', ()=> alert('공지예시: 건강검진 주간입니다.')); 
+
+// ====== 기타 ======
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m])); }
+
+// 첫 진입
+init();
+</script>
+</body>
+</html>
